@@ -1,0 +1,16 @@
+# Coffee-Shop
+
+## Project Tasks
+
+### Front-end
+- [ ] Implement a Reservation Page that will be redirected to from the reservation button {Keep the same layout as the original page and use these gradients (taken from home page) for a look feel ( Orange-Yellow, Black and White)}.
+- [ ] The Reservation Page should have a navbar (could have reserve button and Cart) and a table of the current items to buy (take items from the What Special section in first page), the table should contain the name, price, image and a summary of this product (also take summary from the data description of <figcaption> tag for items in What Special).
+- [ ] Add a reserve button in reservation page that will put the order in cart and then shows a summary of selected items.
+- [ ] Add a Confirmation message saying (“We have received your feedback, Thanks!”) or something else. After the user submits their feedback and keep the layout as is.
+- [ ] After reservation, display a Final message saying (“We have processed your order and you can visit us and see your table”) or something else.
+- [ ] Put Table for eating reservation somewhere in the page.
+### Back-end
+- [ ] Make a table for customer that has (Name, Phone Number, Email,Table reserved,order_id(generated from processing order), Feedback Message).
+- [ ] Make a table for products that has (Name, Price, description and (later maybe cook-time)).
+- [ ] Make a SQL Script that loads every needed component of database e.g. ( Database, Tables,columns).
+- [ ] Make sure you don’t have any duplicates of data and keep your design clean.
