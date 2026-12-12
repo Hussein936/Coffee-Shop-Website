@@ -20,3 +20,8 @@ CREATE TABLE IF NOT EXISTS customer (
     UNIQUE KEY uq_customer_email (email),        -- the same customer is never saved twice
     UNIQUE KEY uq_customer_order_id (order_id)   -- two customers never share an order id
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS product (
+    id              INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+    name             VARCHAR(100)     NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
