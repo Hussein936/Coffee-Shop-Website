@@ -32,7 +32,6 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
-            <li class="nav-item"><a class="nav-link active" href="index.php?page=reservation" aria-current="page">Reservation</a></li>
             <li class="nav-item ms-lg-3">
               <!-- The count is a fixed 0 for now, it will be updated when the cart is built -->
               <a class="btn btn-cart" href="#cart" id="cart-button">
@@ -52,7 +51,7 @@
       <p>Choose what you would like to enjoy, and we will keep a table ready for you.</p>
     </div>
   </header>
-  <div class="div-pattern2" aria-hidden="true"></div>
+  <div class="reservation-divider" aria-hidden="true"></div>
 
   <main id="main">
     <!-- ==== INTRO ==== -->
@@ -91,9 +90,55 @@
       </div>
     </section>
 
-    <!-- The items table (task 2), the reserve button and cart summary (task 3),
-         the feedback and final messages (tasks 4 and 5) and the table
-         reservation (task 6) go below this line -->
+    <!-- ==== ITEMS TABLE ==== -->
+    <section id="reservation-items">
+      <div class="container">
+        <h2 class="text-center">Our Special Items</h2>
+        <hr>
+
+        <div class="table-responsive">
+          <table class="table align-middle reservation-table">
+            <thead>
+              <tr>
+                <th scope="col">Image</th>
+                <th scope="col">Name</th>
+                <th scope="col">Price</th>
+                <th scope="col">Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if (empty($products)): ?>
+                <tr>
+                  <td colspan="4" class="text-center">No items available right now.</td>
+                </tr>
+              <?php else: ?>
+                <?php foreach ($products as $product): ?>
+                  <tr>
+                    <td>
+                      <img src="assets/img/portfolio/<?php echo htmlspecialchars($product['image']); ?>"
+                           width="100" height="67"
+                           alt="<?php echo htmlspecialchars($product['name']); ?>"
+                           loading="lazy">
+                    </td>
+                    <td><?php echo htmlspecialchars($product['name']); ?></td>
+                    <td><?php echo htmlspecialchars($product['price'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($product['description']); ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Always visible, even when the table is empty. It will be connected to the cart in the next task -->
+        <div class="text-center">
+          <button type="button" class="btn btn-reserve" id="reserve-button">Reserve</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The cart summary (task 3), the feedback and final messages (tasks 4 and 5)
+         and the table reservation (task 6) go below this line -->
   </main>
 
   <?php require_once dirname(__DIR__) . '/layouts/footer.php'; ?>
