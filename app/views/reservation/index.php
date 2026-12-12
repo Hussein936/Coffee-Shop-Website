@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick your favourite items and reserve a table at our coffee shop.">
+  <meta name="theme-color" content="#e89a2f">
+  <title>Reservation | Coffee Shop</title>
+
+  <link href="assets/img/favicon.png" rel="icon">
+
+  <!-- Same stylesheets as the home page, plus the styles for this page -->
+  <link href="assets/css/fonts.css" rel="stylesheet">
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/icons.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <link href="assets/css/reservation.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+
+  <!-- ==== NAVBAR ==== -->
+  <div id="navbar-main">
+    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.php">
+          <img src="assets/img/logo.png" width="221" height="46" alt="Coffee Shop home">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="index.php?page=reservation" aria-current="page">Reservation</a></li>
+            <li class="nav-item ms-lg-3">
+              <!-- The count is a fixed 0 for now, it will be updated when the cart is built -->
+              <a class="btn btn-cart" href="#cart" id="cart-button">
+                Cart <span class="badge" id="cart-count">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==== PAGE HEADER ==== -->
+  <header id="reservation-header">
+    <div class="container text-center">
+      <h1>Reserve Your Table</h1>
+      <p>Choose what you would like to enjoy, and we will keep a table ready for you.</p>
+    </div>
+  </header>
+  <div class="div-pattern2" aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- ==== INTRO ==== -->
+    <section id="reservation-intro">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 offset-lg-2 text-center">
+            <h2>How it works</h2>
+            <hr>
+            <p class="large">Booking with us only takes a minute.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== STEPS ==== -->
+    <section id="reservation-steps">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <span class="step-number">1</span>
+            <h3>Pick your items</h3>
+            <p>Look through our special items and choose what you like.</p>
+          </div>
+          <div class="col-md-4">
+            <span class="step-number">2</span>
+            <h3>Reserve</h3>
+            <p>Send your order and we will prepare it for you.</p>
+          </div>
+          <div class="col-md-4">
+            <span class="step-number">3</span>
+            <h3>Come and enjoy</h3>
+            <p>Visit us, your table will be waiting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The items table (task 2), the reserve button and cart summary (task 3),
+         the feedback and final messages (tasks 4 and 5) and the table
+         reservation (task 6) go below this line -->
+  </main>
+
+  <?php require_once dirname(__DIR__) . '/layouts/footer.php'; ?>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/custom-scripts.js"></script>
+</body>
+</html>
