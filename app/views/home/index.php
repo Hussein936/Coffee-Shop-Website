@@ -8,17 +8,17 @@
   <meta name="theme-color" content="#e89a2f">
   <title>Welcome to our Coffee Shop</title>
 
-  <link href="assets/img/favicon.png" rel="icon">
+  <link href="/Coffee-Shop-Website/public/assets/img/favicon.png" rel="icon">
 
   <!-- Self-hosted fonts (Open Sans, Raleway) -->
-  <link href="assets/css/fonts.css" rel="stylesheet">
+  <link href="/Coffee-Shop-Website/public/assets/css/fonts.css" rel="stylesheet">
 
   <!-- Bootstrap 5.3 core CSS -->
-  <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/Coffee-Shop-Website/public/assets/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Icons and custom CSS -->
-  <link href="assets/css/icons.css" rel="stylesheet">
-  <link href="assets/css/styles.css" rel="stylesheet">
+  <link href="/Coffee-Shop-Website/public//Coffee-Shop-Website/public/assets/css/icons.css" rel="stylesheet">
+  <link href="/Coffee-Shop-Website/public/assets/css/styles.css" rel="stylesheet">
 </head>
 <body data-bs-spy="scroll" data-bs-target="#navbar-main" data-bs-root-margin="0px 0px -40%">
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
@@ -49,17 +49,17 @@
             <p class="large">Here are our Finest products.</p>
           </div>
           <div class="col-lg-4 callout">
-            <img src="assets/img/coffee.png" width="82" height="82" alt="" loading="lazy">
+            <img src="/Coffee-Shop-Website/public/assets/img/coffee.png" width="82" height="82" alt="" loading="lazy">
             <h3>COFFEE</h3>
             <p>Coffee build your base.</p>
           </div>
           <div class="col-lg-4 callout">
-            <img src="assets/img/tea.png" width="80" height="80" alt="" loading="lazy">
+            <img src="/Coffee-Shop-Website/public/assets/img/tea.png" width="80" height="80" alt="" loading="lazy">
             <h3>TEA</h3>
             <p>We have the best Homemade Tea.</p>
           </div>
           <div class="col-lg-4 callout">
-            <img src="assets/img/cake.png" width="80" height="80" alt="" loading="lazy">
+            <img src="/Coffee-Shop-Website/public/assets/img/cake.png" width="80" height="80" alt="" loading="lazy">
             <h3>CAKES</h3>
             <p>Come taste our delicious cakes and you won't regret it.</p>
           </div>
@@ -87,7 +87,7 @@
             <hr>
           </div>
           <div class="col-md-6">
-            <img class="img-fluid" src="assets/img/about/about1.jpg" width="600" height="346" alt="A cappuccino with latte art in a white cup" loading="lazy">
+            <img class="img-fluid" src="/Coffee-Shop-Website/public/assets/img/about/about1.jpg" width="600" height="346" alt="A cappuccino with latte art in a white cup" loading="lazy">
           </div>
           <div class="col-md-6">
             <h3>Who we are</h3>
@@ -104,47 +104,61 @@
 
 
 
-<?php 
+<!-- ==== PORTFOLIO ==== -->
+<section id="portfolio" name="portfolio">
+    <div class="container">
 
-foreach ($products as $product): ?>
+        <div class="row">
+            <h2 class="text-center">What Special</h2>
+            <hr>
 
-    <div class="col-md-4">
-        <div class="grid overlay">
-            <figure>
-     <!-- htmlspecialchars==> Security Protection Against XSS (Cross-Site Scripting) -->
-                <img
-                    class="img-fluid"
-                    src="assets/img/portfolio/<?php echo htmlspecialchars($product['image']); ?>"
-                    width="600"
-                    height="400"
-                    alt="<?php echo htmlspecialchars($product['name']); ?>"
-                    loading="lazy"
-                >
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <p class="large">
+                    Here are our special items for our special customers!
+                </p>
+            </div>
+        </div>
 
-                <figcaption>
+        <div class="row">
 
-                    <h5>
-                        <?php echo htmlspecialchars($product['name']); ?>
-                    </h5>
+            <?php foreach ($products as $product): ?>
+<!--htmlspecialchars ==> it helps protect against Cross-Site Scripting (XSS) attacks. -->
+                <div class="col-md-4">
+                    <div class="grid overlay">
+                        <figure>
+                            <img
+                                class="img-fluid"
+                                src="/Coffee-Shop-Website/public/assets/img/portfolio/<?php echo htmlspecialchars($product['image']); ?>"
+                                width="600"
+                                height="400"
+                                alt="<?php echo htmlspecialchars($product['name']); ?>"
+                                loading="lazy"
+                            >
 
-                    <button
-                        type="button"
-                        class="btn btn-details"
-                        data-bs-toggle="modal"
-                        data-bs-target="#itemModal"
-                        data-description="<?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?>"
-                    >
-                        More Details
-                    </button>
+                            <figcaption>
+                                <h5>
+                                    <?php echo htmlspecialchars($product['name']); ?>
+                                </h5>
 
-                </figcaption>
-            </figure>
+                                <button
+                                    type="button"
+                                    class="btn btn-details"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#itemModal"
+                                    data-description="<?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?>"
+                                >
+                                    More Details
+                                </button>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+            <?php endforeach; ?>
+
         </div>
     </div>
-
-<?php endforeach; ?>
-
-</div>
+</section>
 
 
     <!-- ==== TEAM MEMBERS ==== -->
@@ -160,7 +174,7 @@ foreach ($products as $product): ?>
           </div>
 
           <div class="col-lg-3">
-            <img class="rounded-circle team-photo" src="assets/img/team/team01.jpg" width="120" height="120" alt="Portrait of Rennyl" loading="lazy">
+            <img class="rounded-circle team-photo" src="/Coffee-Shop-Website/public/assets/img/team/team01.jpg" width="120" height="120" alt="Portrait of Rennyl" loading="lazy">
             <h4><strong>Rennyl</strong></h4>
             <p>Our beloved leader.</p>
             <div class="social-links">
@@ -171,7 +185,7 @@ foreach ($products as $product): ?>
           </div>
 
           <div class="col-lg-3">
-            <img class="rounded-circle team-photo" src="assets/img/team/team02.jpg" width="120" height="120" alt="Portrait of Kristean" loading="lazy">
+            <img class="rounded-circle team-photo" src="/Coffee-Shop-Website/public/assets/img/team/team02.jpg" width="120" height="120" alt="Portrait of Kristean" loading="lazy">
             <h4><strong>Kristean</strong></h4>
             <p>The Green Tea Specialist.</p>
             <div class="social-links">
@@ -182,7 +196,7 @@ foreach ($products as $product): ?>
           </div>
 
           <div class="col-lg-3">
-            <img class="rounded-circle team-photo" src="assets/img/team/team03.jpg" width="120" height="120" alt="Portrait of Angilica" loading="lazy">
+            <img class="rounded-circle team-photo" src="/Coffee-Shop-Website/public/assets/img/team/team03.jpg" width="120" height="120" alt="Portrait of Angilica" loading="lazy">
             <h4><strong>Angilica</strong></h4>
             <p>She loves making awesome Cappuccino.</p>
             <div class="social-links">
@@ -193,7 +207,7 @@ foreach ($products as $product): ?>
           </div>
 
           <div class="col-lg-3">
-            <img class="rounded-circle team-photo" src="assets/img/team/team04.jpg" width="120" height="120" alt="Portrait of Shannon" loading="lazy">
+            <img class="rounded-circle team-photo" src="/Coffee-Shop-Website/public/assets/img/team/team04.jpg" width="120" height="120" alt="Portrait of Shannon" loading="lazy">
             <h4><strong>Shannon</strong></h4>
             <p>The best Chocolate Cake chef in the world.</p>
             <div class="social-links">
@@ -280,7 +294,7 @@ foreach ($products as $product): ?>
   </div>
 
   <!-- Bootstrap 5.3 bundle (includes Popper) and site scripts -->
-  <script src="assets/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom-scripts.js"></script>
+  <script src="/Coffee-Shop-Website/public/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="/Coffee-Shop-Website/public/assets/js/custom-scripts.js"></script>
 </body>
 </html>
