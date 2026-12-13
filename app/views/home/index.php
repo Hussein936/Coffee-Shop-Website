@@ -72,7 +72,7 @@
         <div class="highlight d-flex align-items-center justify-content-between flex-wrap gap-4">
           <p>Oh, You like our products and want to reserve a table!<br>
             Click the button on your right to make a reservation.</p>
-          <a href="#" class="btn btn-reservation">RESERVATION</a>
+          <a href="index.php?page=reservation" class="btn btn-reservation">RESERVATION</a>
         </div>
       </div>
     </section>
