@@ -25,7 +25,16 @@
 /* Header with the orange to yellow gradient */
 #reservation-header {
 	padding: 170px 0 90px;
-	background: linear-gradient(135deg, var(--coffee-accent), var(--coffee-gold));
+	background: linear-gradient(90deg, var(--coffee-accent), var(--coffee-gold));
+}
+
+/* Zigzag edge under the header, same shape as .div-pattern on the home page.
+   The image is only used as a mask so the gradient shows through it */
+.reservation-divider {
+	height: 30px;
+	background: linear-gradient(90deg, var(--coffee-accent), var(--coffee-gold));
+	-webkit-mask: url("../img/div-pattern.png") repeat-x top left;
+	mask: url("../img/div-pattern.png") repeat-x top left;
 }
 
 #reservation-header h1 {
@@ -83,6 +92,39 @@
 	font-size: 28px;
 	font-weight: 700;
 	line-height: 60px;
+}
+
+/* Items table */
+#reservation-items {
+	padding: 0 0 100px;
+	background: #fff;
+}
+
+.reservation-table {
+	margin-bottom: 40px;
+}
+
+.reservation-table thead th {
+	background: #000;
+	color: #fff;
+}
+
+.reservation-table td img {
+	max-width: none;
+	object-fit: cover;
+}
+
+.btn-reserve {
+	--bs-btn-color: #000;
+	--bs-btn-bg: var(--coffee-accent);
+	--bs-btn-border-color: var(--coffee-accent);
+	--bs-btn-border-radius: 0;
+	--bs-btn-hover-color: #fff;
+	--bs-btn-hover-bg: #000;
+	--bs-btn-hover-border-color: #000;
+	--bs-btn-padding-x: 40px;
+	--bs-btn-padding-y: 12px;
+	font-weight: 600;
 }
 
 @media (max-width: 480px) {
