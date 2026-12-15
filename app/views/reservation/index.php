@@ -103,7 +103,7 @@
                 <th scope="col">Image</th>
                 <th scope="col">Name</th>
                 <th scope="col">Price</th>
-                <th scope="col">Summary</th>
+                <th scope="col">Description</th>
               </tr>
             </thead>
             <tbody>
@@ -115,13 +115,13 @@
                 <?php foreach ($products as $product): ?>
                   <tr>
                     <td>
-                      <img src="assets/img/portfolio/<?php echo htmlspecialchars($product['image']); ?>"
+                      <img src="/Coffee-Shop-Website/public/assets/img/portfolio/<?php echo htmlspecialchars($product['image_name']); ?>"
                            width="100" height="67"
                            alt="<?php echo htmlspecialchars($product['name']); ?>"
                            loading="lazy">
                     </td>
                     <td><?php echo htmlspecialchars($product['name']); ?></td>
-                    <td><?php echo htmlspecialchars($product['price'] ?? ''); ?></td>
+                    <td>$<?php echo htmlspecialchars($product['price']); ?></td>
                     <td><?php echo htmlspecialchars($product['description']); ?></td>
                   </tr>
                 <?php endforeach; ?>
@@ -130,15 +130,14 @@
           </table>
         </div>
 
-        <!-- Always visible, even when the table is empty. It will be connected to the cart in the next task -->
+        <!-- Makes the button always visible -->
         <div class="text-center">
           <button type="button" class="btn btn-reserve" id="reserve-button">Reserve</button>
         </div>
       </div>
     </section>
 
-    <!-- The cart summary (task 3), the feedback and final messages (tasks 4 and 5)
-         and the table reservation (task 6) go below this line -->
+
   </main>
 
   <?php require_once dirname(__DIR__) . '/layouts/footer.php'; ?>
