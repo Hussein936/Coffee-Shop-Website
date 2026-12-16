@@ -1,0 +1,138 @@
+/* ===============================================
+   Reservation page
+   Reuses the colours from styles.css (orange-yellow, black and white)
+   ============================================== */
+
+/* Cart button in the navbar */
+.btn-cart {
+	--bs-btn-color: #fff;
+	--bs-btn-bg: #000;
+	--bs-btn-border-color: #000;
+	--bs-btn-border-radius: 0;
+	--bs-btn-hover-color: #000;
+	--bs-btn-hover-bg: var(--coffee-gold);
+	--bs-btn-hover-border-color: var(--coffee-gold);
+	--bs-btn-padding-y: 8px;
+	font-weight: 600;
+}
+
+.btn-cart .badge {
+	margin-left: 4px;
+	background-color: var(--coffee-accent);
+	color: #000;
+}
+
+/* Header with the orange to yellow gradient */
+#reservation-header {
+	padding: 170px 0 90px;
+	background: linear-gradient(90deg, var(--coffee-accent), var(--coffee-gold));
+}
+
+/* Zigzag edge under the header, same shape as .div-pattern on the home page.
+   The image is only used as a mask so the gradient shows through it */
+.reservation-divider {
+	height: 30px;
+	background: linear-gradient(90deg, var(--coffee-accent), var(--coffee-gold));
+	-webkit-mask: url("../img/div-pattern.png") repeat-x top left;
+	mask: url("../img/div-pattern.png") repeat-x top left;
+}
+
+#reservation-header h1 {
+	color: #fff;
+	font-size: 50px;
+	letter-spacing: 3px;
+}
+
+#reservation-header p {
+	margin: 0;
+	color: #000;
+	font-size: 20px;
+}
+
+/* White intro section */
+#reservation-intro {
+	padding: 80px 0 0;
+	background: #fff;
+}
+
+#reservation-intro p.large {
+	margin-bottom: 0;
+}
+
+/* Black section with the three steps */
+#reservation-steps {
+	padding: 60px 0 80px;
+	background: #fff;
+}
+
+#reservation-steps .row {
+	padding: 50px 20px;
+	background: #000;
+}
+
+#reservation-steps h3 {
+	color: #fff;
+	font-size: 22px;
+}
+
+#reservation-steps p {
+	margin: 0;
+	color: #bbb;
+}
+
+.step-number {
+	display: inline-block;
+	width: 60px;
+	height: 60px;
+	margin-bottom: 15px;
+	border-radius: 100%;
+	background: linear-gradient(135deg, var(--coffee-accent), var(--coffee-gold));
+	color: #000;
+	font-family: "Raleway", sans-serif;
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 60px;
+}
+
+/* Items table */
+#reservation-items {
+	padding: 0 0 100px;
+	background: #fff;
+}
+
+.reservation-table {
+	margin-bottom: 40px;
+}
+
+.reservation-table thead th {
+	background: #000;
+	color: #fff;
+}
+
+.reservation-table td img {
+	max-width: none;
+	object-fit: cover;
+}
+
+.btn-reserve {
+	--bs-btn-color: #000;
+	--bs-btn-bg: var(--coffee-accent);
+	--bs-btn-border-color: var(--coffee-accent);
+	--bs-btn-border-radius: 0;
+	--bs-btn-hover-color: #fff;
+	--bs-btn-hover-bg: #000;
+	--bs-btn-hover-border-color: #000;
+	--bs-btn-padding-x: 40px;
+	--bs-btn-padding-y: 12px;
+	font-weight: 600;
+}
+
+@media (max-width: 480px) {
+	#reservation-header {
+		padding: 140px 0 60px;
+	}
+
+	#reservation-header h1 {
+		font-size: 34px;
+	}
+}

@@ -17,7 +17,7 @@
   <link href="/Coffee-Shop-Website/public/assets/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Icons and custom CSS -->
-  <link href="/Coffee-Shop-Website/public//Coffee-Shop-Website/public/assets/css/icons.css" rel="stylesheet">
+  <link href="/Coffee-Shop-Website/public/assets/css/icons.css" rel="stylesheet">
   <link href="/Coffee-Shop-Website/public/assets/css/styles.css" rel="stylesheet">
 </head>
 <body data-bs-spy="scroll" data-bs-target="#navbar-main" data-bs-root-margin="0px 0px -40%">
@@ -72,7 +72,7 @@
         <div class="highlight d-flex align-items-center justify-content-between flex-wrap gap-4">
           <p>Oh, You like our products and want to reserve a table!<br>
             Click the button on your right to make a reservation.</p>
-          <a href="#" class="btn btn-reservation">RESERVATION</a>
+          <a href="index.php?page=reservation" class="btn btn-reservation">RESERVATION</a>
         </div>
       </div>
     </section>
@@ -128,7 +128,7 @@
                         <figure>
                             <img
                                 class="img-fluid"
-                                src="/Coffee-Shop-Website/public/assets/img/portfolio/<?php echo htmlspecialchars($product['image']); ?>"
+                                src="/Coffee-Shop-Website/public/assets/img/portfolio/<?php echo htmlspecialchars($product['image_name']); ?>"
                                 width="600"
                                 height="400"
                                 alt="<?php echo htmlspecialchars($product['name']); ?>"
@@ -257,7 +257,7 @@
 
           <div class="col-md-5">
             <div class="contact-item">
-              <i class="fa-solid fa-location-dot fa-2x" aria-hidden="true"></i>
+              <i class="fa-solid fa-location-dot fa-2x" aria-hidden="true"></i> 
               <strong>Coffee Shop</strong>
               <address>321 Awesome Street<br>New York, NY 12345</address>
             </div>
