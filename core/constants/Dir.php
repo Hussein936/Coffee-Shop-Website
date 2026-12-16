@@ -6,5 +6,5 @@ public const MAIN_LAYOUT='/app/views/layouts/main.php';
 public const DATABASE='/config/Database.php';
 public const PRODUCTMODEL ='/app/models/ProductModel.php';
 public const LOGIN = '/app/views/auth/login/index.php';
-public const SIGNUP = '/app/views/auth/signup/index.php';
+public const SIGNUP ='/app/views/auth/signup/index.php';
 }
