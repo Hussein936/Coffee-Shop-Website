@@ -11,7 +11,7 @@
 - [ ] Put Table for eating reservation somewhere in the page.
 - [x] Make Login and SignUp pages. 
 - [ ] Add a page for Cart.
-- [ ] Implement a way to add products to cart.
+- [ ] Add a button to add products from the table to Cart.
 ### Back-end
 - [x] Make a table for customer that has (Name, Phone Number, Email,Table reserved,order_id(generated from processing order), Feedback Message).
 - [x] Make a table for products that has (Name, Price, description and (later maybe cook-time)).
