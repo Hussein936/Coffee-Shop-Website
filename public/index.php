@@ -3,53 +3,63 @@
 // تحميل ملف Dir الذي يحتوي على ثوابت مسارات الملفات داخل المشروع
 require_once dirname(__DIR__) . '/core/constants/Dir.php';
 
-// الحصول على قيمة page من URL
-// إذا لم يتم إرسال page، يتم تحديد home كصفحة افتراضية
+// الحصول على قيمة page من URL، والصفحة الافتراضية هي home
 $page = $_GET['page'] ?? 'home';
 
-// استخدام switch لتحديد الصفحة التي سيتم عرضها بناءً على قيمة page
+// تحديد الصفحة المطلوبة
 switch ($page) {
 
-    // في حالة طلب الصفحة الرئيسية
+    // الصفحة الرئيسية
     case 'home':
 
-        // تحميل HomeController المسؤول عن التعامل مع الصفحة الرئيسية
+        // تحميل HomeController
         require_once dirname(__DIR__) . Dir::HOME_CONTROLLER;
 
         // إنشاء Object من HomeController
         $controller = new HomeController();
 
-        // استدعاء index() لتنفيذ الوظيفة الخاصة بعرض الصفحة الرئيسية
+        // عرض الصفحة الرئيسية
         $controller->index();
 
-        // إنهاء الحالة الحالية داخل switch
         break;
 
-    // في حالة طلب صفحة تسجيل الدخول
+    // صفحة تسجيل الدخول
     case 'login':
 
-        // تحديد المسار الكامل لملف View الخاص بصفحة تسجيل الدخول
+        // تحديد مسار ملف View الخاص بالـ Login
         $content = dirname(__DIR__) . Dir::LOGIN;
 
-        // تحميل Main Layout لعرض الصفحة داخل التصميم العام للموقع
+        // تحميل Main Layout
         require dirname(__DIR__) . Dir::MAIN_LAYOUT;
 
-        // إنهاء الحالة الحالية
         break;
 
-    // في حالة طلب صفحة إنشاء حساب جديد
+    // صفحة إنشاء حساب جديد
     case 'signup':
 
-        // تحديد المسار الكامل لملف View الخاص بصفحة إنشاء الحساب
+        // تحديد مسار ملف View الخاص بالـ Signup
         $content = dirname(__DIR__) . Dir::SIGNUP;
 
-        // تحميل Main Layout لعرض صفحة إنشاء الحساب داخل التصميم العام
+        // تحميل Main Layout
         require dirname(__DIR__) . Dir::MAIN_LAYOUT;
 
-        // إنهاء الحالة الحالية
         break;
 
-    // في حالة إدخال قيمة page غير معروفة
+    // صفحة الحجز
+    case 'reservation':
+
+        // تحميل ReservationController
+        require_once dirname(__DIR__) . Dir::RESERVATION_CONTROLLER;
+
+        // إنشاء Object من ReservationController
+        $controller = new ReservationController();
+
+        // عرض صفحة الحجز
+        $controller->index();
+
+        break;
+
+    // في حالة إدخال Page غير موجودة
     default:
 
         // تحميل HomeController كصفحة افتراضية
@@ -61,21 +71,6 @@ switch ($page) {
         // عرض الصفحة الرئيسية
         $controller->index();
 
-        // إنهاء الحالة الافتراضية
         break;
 }
-require_once dirname(__DIR__) . '/core/constants/Dir.php';
-
-// The page comes from the url, e.g. index.php?page=reservation (home is the default)
-$page = $_GET['page'] ?? 'home';
-
-if ($page === 'reservation') {
-    require_once dirname(__DIR__) . Dir::RESERVATION_CONTROLLER;
-    $controller = new ReservationController();
-} else {
-    require_once dirname(__DIR__) . Dir::HOME_CONTROLLER;
-    $controller = new HomeController();
-}
-
-$controller->index();
 ?>
