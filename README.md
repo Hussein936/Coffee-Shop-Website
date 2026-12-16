@@ -8,7 +8,7 @@
 - [x] Add a reserve button in reservation page that will put the order in cart and then shows a summary of selected items.
 - [ ] Add a Confirmation message saying (“We have received your feedback, Thanks!”) or something else. After the user submits their feedback and keep the layout as is.
 - [ ] After reservation, display a Final message saying (“We have processed your order and you can visit us and see your table”) or something else.
-- [ ] Put Table for eating reservation somewhere in the page.
+- [ ] Put "Table for eating" reservation somewhere in the page.
 - [x] Make Login and SignUp pages. 
 - [ ] Add a page for Cart.
 - [ ] Add a button to add products from the table to Cart.
@@ -19,4 +19,5 @@
 - [ ] Implement Login and SignUp logic in the code ( Session and token for every user).
 - [ ] Implement the logic of feedback form and form validation.
 - [ ] Implement the logic of the cart page.
+- [ ] Implement the logic of reserving a table for eating.
 - [ ] Make sure you don’t have any duplicates of data and keep your design clean.
