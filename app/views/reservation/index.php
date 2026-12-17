@@ -15,13 +15,14 @@
   <link href="assets/css/icons.css" rel="stylesheet">
   <link href="assets/css/styles.css" rel="stylesheet">
   <link href="assets/css/reservation.css" rel="stylesheet">
+  <link href="assets/css/cart.css" rel="stylesheet">
 </head>
 <body>
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 
   <!-- ==== NAVBAR ==== -->
-  <div id="navbar-main">
-    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
+  <div id="navbar-main" class="fixed-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
       <div class="container">
         <a class="navbar-brand logo" href="index.php">
           <img src="assets/img/logo.png" width="221" height="46" alt="Coffee Shop home">
@@ -33,15 +34,36 @@
           <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
             <li class="nav-item ms-lg-3">
-              <!-- The count is a fixed 0 for now, it will be updated when the cart is built -->
-              <a class="btn btn-cart" href="#cart" id="cart-button">
+              <!-- Opens and closes the cart panel, the count is updated by cart.js -->
+              <button type="button" class="btn btn-cart" id="cart-button" data-bs-toggle="collapse" data-bs-target="#cart" aria-expanded="false" aria-controls="cart">
                 Cart <span class="badge" id="cart-count">0</span>
-              </a>
+              </button>
             </li>
           </ul>
         </div>
       </div>
     </nav>
+
+    <!-- ==== CART ==== -->
+    <div class="collapse" id="cart">
+      <div class="container" id="cart-panel">
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h2>Your Cart</h2>
+          <span id="cart-items-count">0 items</span>
+        </div>
+
+        <p id="cart-empty">Your cart is empty. Tick the items you like and press Reserve.</p>
+        <ul class="list-unstyled" id="cart-list"></ul>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-continue" data-bs-toggle="collapse" data-bs-target="#cart">Continue Shopping</button>
+            <a href="index.php?page=cart" class="btn btn-checkout">Go to Cart</a>
+          </div>
+          <span class="cart-total">Total Price: $<span id="cart-total">0</span></span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ==== PAGE HEADER ==== -->
@@ -100,20 +122,28 @@
           <table class="table align-middle reservation-table">
             <thead>
               <tr>
+                <th scope="col">Select</th>
                 <th scope="col">Image</th>
                 <th scope="col">Name</th>
                 <th scope="col">Price</th>
                 <th scope="col">Description</th>
+                <th scope="col">Cart</th>
               </tr>
             </thead>
             <tbody>
               <?php if (empty($products)): ?>
                 <tr>
-                  <td colspan="4" class="text-center">No items available right now.</td>
+                  <td colspan="6" class="text-center">No items available right now.</td>
                 </tr>
               <?php else: ?>
                 <?php foreach ($products as $product): ?>
-                  <tr>
+                  <tr data-id="<?php echo (int) $product['id']; ?>"
+                      data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                      data-price="<?php echo (int) $product['price']; ?>">
+                    <td>
+                      <input type="checkbox" class="form-check-input item-checkbox"
+                             aria-label="Select <?php echo htmlspecialchars($product['name']); ?>">
+                    </td>
                     <td>
                       <img src="/Coffee-Shop-Website/public/assets/img/portfolio/<?php echo htmlspecialchars($product['image_name']); ?>"
                            width="100" height="67"
@@ -123,6 +153,9 @@
                     <td><?php echo htmlspecialchars($product['name']); ?></td>
                     <td>$<?php echo htmlspecialchars($product['price']); ?></td>
                     <td><?php echo htmlspecialchars($product['description']); ?></td>
+                    <td>
+                      <button type="button" class="btn btn-add add-to-cart">Add to Cart</button>
+                    </td>
                   </tr>
                 <?php endforeach; ?>
               <?php endif; ?>
@@ -133,6 +166,8 @@
         <!-- Makes the button always visible -->
         <div class="text-center">
           <button type="button" class="btn btn-reserve" id="reserve-button">Reserve</button>
+          <!-- Shown by cart.js when Reserve is pressed with nothing selected -->
+          <p id="reserve-message" role="status"></p>
         </div>
       </div>
     </section>
@@ -144,5 +179,6 @@
 
   <script src="assets/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/custom-scripts.js"></script>
+  <script src="assets/js/cart.js"></script>
 </body>
 </html>

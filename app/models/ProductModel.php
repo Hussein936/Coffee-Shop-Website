@@ -24,12 +24,12 @@ class ProductModel
   return mysqli_fetch_all($result, MYSQLI_ASSOC);
  }
 
- // Adds one product. If the image is already in the table, nothing changes. (the function that will get repeated over time)
+ // Adds one product, or updates it if the image is already in the table (the id stays the same)
  public function addProduct($name, $price, $description, $imageName)
  {
   $query = "INSERT INTO product (name, price, description, image_name)
             VALUES (?, ?, ?, ?)
-            ON DUPLICATE KEY UPDATE image_name = image_name";
+            ON DUPLICATE KEY UPDATE name = VALUES(name), price = VALUES(price), description = VALUES(description)";
 
   $stmt = mysqli_prepare($this->db, $query);
   if (!$stmt) {
@@ -78,22 +78,7 @@ class ProductModel
    ['name' => 'Cappuccino', 'price' => 50, 'description' => "A light, foamy cappuccino is a beloved drink for many coffee enthusiasts!", 'image_name' => 'folio06.jpg'],
   ];
 
-// Delete the old rows for these images, so they don't stack up on every reload.
-  $query = "DELETE FROM product WHERE image_name = ?";
-  $stmt = mysqli_prepare($this->db, $query);
-  if (!$stmt) {
-   die("Query Failed: " . mysqli_error($this->db));
-  }
-
-  foreach ($products as $p) {
-   mysqli_stmt_bind_param($stmt, "s", $p['image_name']);
-   if (!mysqli_stmt_execute($stmt)) {
-    die("Delete Failed: " . mysqli_stmt_error($stmt));
-   }
-  }
-  mysqli_stmt_close($stmt);
-
-  // Insert them again
+  // Add them, or update them if they are already there
   foreach ($products as $p) {
    $this->addProduct($p['name'], $p['price'], $p['description'], $p['image_name']);
   }
