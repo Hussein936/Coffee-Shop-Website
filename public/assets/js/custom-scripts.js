@@ -45,6 +45,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let currentSection = sections[0];
 
+        // الصفحات اللي مفيهاش أقسام (زي صفحة الـ Cart) مفيهاش لينك نشط.
+        if (!currentSection) {
+            return;
+        }
+
         /*
          * بنلف على الأقسام ونحدد آخر قسم
          * وصلنا لبدايته أثناء النزول في الصفحة.

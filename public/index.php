@@ -59,6 +59,20 @@ switch ($page) {
 
         break;
 
+    // صفحة الـ Cart
+    case 'cart':
+
+        // تحميل CartController
+        require_once dirname(__DIR__) . Dir::CART_CONTROLLER;
+
+        // إنشاء Object من CartController
+        $controller = new CartController();
+
+        // عرض صفحة الـ Cart أو معالجة الطلب
+        $controller->index();
+
+        break;
+
     // في حالة إدخال Page غير موجودة
     default:
 
