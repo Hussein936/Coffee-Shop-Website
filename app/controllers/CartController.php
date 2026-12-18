@@ -2,6 +2,7 @@
 require_once dirname(__DIR__, 2) . '/core/constants/Dir.php';
 require_once dirname(__DIR__, 2) . Dir::PRODUCTMODEL;
 require_once dirname(__DIR__, 2) . Dir::ORDERMODEL;
+require_once dirname(__DIR__, 2) . Dir::CUSTOMERMODEL;
 
 class CartController
 {
@@ -64,6 +65,10 @@ class CartController
             $errors = $this->validate($form, $items);
 
             if (empty($errors)) {
+                $errors = $this->getDuplicateErrors($form);
+            }
+
+            if (empty($errors)) {
                 $orderModel = new OrderModel();
                 $orderId = $orderModel->place($form['name'], $form['phone'], $form['email'], $form['table'], $items);
 
@@ -124,6 +129,25 @@ class CartController
         }
         if (empty($items)) {
             $errors[] = 'Your cart is empty or has items that are no longer available.';
+        }
+
+        return $errors;
+    }
+
+    // Rejects an email, a phone number or a table that already has a reservation
+    private function getDuplicateErrors($form)
+    {
+        $customerModel = new CustomerModel();
+        $errors = [];
+
+        if ($customerModel->emailExists($form['email'])) {
+            $errors[] = 'This email already has a reservation.';
+        }
+        if ($customerModel->phoneExists($form['phone'])) {
+            $errors[] = 'This phone number already has a reservation.';
+        }
+        if ($customerModel->tableExists($form['table'])) {
+            $errors[] = 'Table ' . $form['table'] . ' is already reserved, please choose another table.';
         }
 
         return $errors;

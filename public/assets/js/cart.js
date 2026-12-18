@@ -183,31 +183,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		}, 1000);
 	});
 
-	// Reserve: every ticked row goes into the cart and the cart panel opens
-	const reserveButton = document.getElementById('reserve-button');
-	if (reserveButton) {
-		const reserveMessage = document.getElementById('reserve-message');
-		const cartCollapse = bootstrap.Collapse.getOrCreateInstance(document.getElementById('cart'), { toggle: false });
-
-		reserveButton.addEventListener('click', () => {
-			const tickedBoxes = document.querySelectorAll('.item-checkbox:checked');
-
-			if (tickedBoxes.length === 0) {
-				reserveMessage.textContent = 'Please tick at least one item first.';
-				return;
-			}
-			reserveMessage.textContent = '';
-
-			tickedBoxes.forEach((checkbox) => {
-				addItem(checkbox.closest('tr'));
-				checkbox.checked = false;
-			});
-
-			updateCart();
-			cartCollapse.show();
-		});
-	}
-
 
 	// =========================================
 	// 4. Checkout form (cart page)
