@@ -11,17 +11,40 @@ class CustomerModel
         $this->db = Database::connect();
     }
 
-    // Saves the customer, or updates the saved one with the same email. Returns the customer id.
+    public function emailExists($email)
+    {
+        return $this->exists('email', $email);
+    }
+
+    public function phoneExists($phone)
+    {
+        return $this->exists('phone_number', $phone);
+    }
+
+    public function tableExists($table)
+    {
+        return $this->exists('table_reserved', $table);
+    }
+
+    // True if a saved customer already has this value (only called with fixed column names)
+    private function exists($column, $value)
+    {
+        $query = "SELECT 1 FROM customer WHERE $column = ? LIMIT 1";
+
+        $stmt = mysqli_prepare($this->db, $query);
+        mysqli_stmt_bind_param($stmt, "s", $value);
+        mysqli_stmt_execute($stmt);
+        $found = mysqli_stmt_get_result($stmt)->num_rows > 0;
+        mysqli_stmt_close($stmt);
+
+        return $found;
+    }
+
+    // Saves a new customer and returns the customer id
     public function save($name, $phone, $email, $table)
     {
-        // LAST_INSERT_ID(id) makes mysqli_insert_id() return the id of an existing customer too
         $query = "INSERT INTO customer (name, phone_number, email, table_reserved)
-                  VALUES (?, ?, ?, ?)
-                  ON DUPLICATE KEY UPDATE
-                      name = VALUES(name),
-                      phone_number = VALUES(phone_number),
-                      table_reserved = VALUES(table_reserved),
-                      id = LAST_INSERT_ID(id)";
+                  VALUES (?, ?, ?, ?)";
 
         $stmt = mysqli_prepare($this->db, $query);
         mysqli_stmt_bind_param($stmt, "sssi", $name, $phone, $email, $table);

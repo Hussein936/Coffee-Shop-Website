@@ -108,25 +108,6 @@
 	font-weight: 600;
 }
 
-/* Tick boxes of the items table, orange when ticked */
-.item-checkbox {
-	width: 22px;
-	height: 22px;
-	cursor: pointer;
-}
-
-.item-checkbox:checked {
-	background-color: var(--coffee-accent);
-	border-color: var(--coffee-accent);
-}
-
-#reserve-message {
-	min-height: 24px;
-	margin: 15px 0 0;
-	color: #b00020;
-	font-weight: 600;
-}
-
 /* ===============================================
    Cart page and order success page
    ============================================== */

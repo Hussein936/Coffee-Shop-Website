@@ -17,8 +17,10 @@ CREATE TABLE IF NOT EXISTS customer (
     feedback_message TEXT             NULL,      -- empty until the customer sends feedback
 
     PRIMARY KEY (id),
-    UNIQUE KEY (email),        -- the same customer is never saved twice
-    UNIQUE KEY (order_id)   -- two customers never share an order id
+    UNIQUE KEY (email),            -- the same customer is never saved twice
+    UNIQUE KEY (phone_number),     -- one reservation for each phone number
+    UNIQUE KEY (table_reserved),   -- a table is reserved by one customer only
+    UNIQUE KEY (order_id)          -- two customers never share an order id
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS product (
     id              INT UNSIGNED     NOT NULL AUTO_INCREMENT,

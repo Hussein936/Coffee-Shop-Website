@@ -52,7 +52,7 @@
           <span id="cart-items-count">0 items</span>
         </div>
 
-        <p id="cart-empty">Your cart is empty. Tick the items you like and press Reserve.</p>
+        <p id="cart-empty">Your cart is empty. Press Add to Cart on the items you like.</p>
         <ul class="list-unstyled" id="cart-list"></ul>
 
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
@@ -122,7 +122,6 @@
           <table class="table align-middle reservation-table">
             <thead>
               <tr>
-                <th scope="col">Select</th>
                 <th scope="col">Image</th>
                 <th scope="col">Name</th>
                 <th scope="col">Price</th>
@@ -133,17 +132,13 @@
             <tbody>
               <?php if (empty($products)): ?>
                 <tr>
-                  <td colspan="6" class="text-center">No items available right now.</td>
+                  <td colspan="5" class="text-center">No items available right now.</td>
                 </tr>
               <?php else: ?>
                 <?php foreach ($products as $product): ?>
                   <tr data-id="<?php echo (int) $product['id']; ?>"
                       data-name="<?php echo htmlspecialchars($product['name']); ?>"
                       data-price="<?php echo (int) $product['price']; ?>">
-                    <td>
-                      <input type="checkbox" class="form-check-input item-checkbox"
-                             aria-label="Select <?php echo htmlspecialchars($product['name']); ?>">
-                    </td>
                     <td>
                       <img src="/Coffee-Shop-Website/public/assets/img/portfolio/<?php echo htmlspecialchars($product['image_name']); ?>"
                            width="100" height="67"
@@ -165,9 +160,7 @@
 
         <!-- Makes the button always visible -->
         <div class="text-center">
-          <button type="button" class="btn btn-reserve" id="reserve-button">Reserve</button>
-          <!-- Shown by cart.js when Reserve is pressed with nothing selected -->
-          <p id="reserve-message" role="status"></p>
+          <a href="index.php?page=cart" class="btn btn-reserve" id="reserve-button">Reserve</a>
         </div>
       </div>
     </section>
