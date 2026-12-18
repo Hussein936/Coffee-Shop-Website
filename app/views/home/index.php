@@ -232,7 +232,36 @@
         <div class="row">
           <div class="col-md-7">
             <strong>Please give us your feedback!</strong>
-            <form id="contact-form" class="form needs-validation" method="post" action="" novalidate>
+
+                 <?php 
+                    
+                    if($feedbackSubmitted===true){
+                   ?>
+                
+               <div class="alert alert-coffee alert-dismissible fade show " role="alert">
+                 We have received your feedback, Thanks!
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="close"></button>
+
+               </div>
+
+               <?php } ?>
+
+                   <!-- Error Alert -->
+                 <?php if (!empty($errors)): ?>
+
+                    <div class="alert alert-danger" role="alert">
+
+                     <?php foreach ($errors as $error): ?>
+
+                        <p><?= htmlspecialchars($error) ?></p>
+
+                     <?php endforeach; ?>
+
+                    </div>
+
+                  <?php endif; ?>
+
+            <form id="contact-form" class="form" method="post" action="" novalidate>
               <div class="row g-3">
                 <div class="col-12">
                   <label for="name" class="visually-hidden">Name</label>
@@ -246,7 +275,7 @@
                 </div>
                 <div class="col-12">
                   <label for="message" class="visually-hidden">Message</label>
-                  <textarea class="form-control" id="message" name="message" placeholder="Message" rows="5"></textarea>
+                  <textarea class="form-control" id="message" name="message" placeholder="Message" rows="5" required></textarea>
                 </div>
                 <div class="col-12 text-start">
                   <button class="btn btn-lg btn-coffee" type="submit">Send Message</button>

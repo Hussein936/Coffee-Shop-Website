@@ -143,6 +143,15 @@ strong {
 	font-weight: 600;
 }
 
+/* ===============================================
+   Alerts
+   ============================================== */
+.alert-coffee {
+    --bs-alert-color: var(--coffee-dark);
+    --bs-alert-bg: var(--coffee-accent);
+    --bs-alert-border-color: var(--coffee-accent-hover);
+}
+
 .btn-reservation,
 .btn-details {
 	--bs-btn-color: #fff;
