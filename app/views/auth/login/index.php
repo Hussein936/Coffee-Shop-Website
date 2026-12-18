@@ -30,7 +30,11 @@
     <!-- نموذج تسجيل الدخول -->
     <!-- action="#" يحدد وجهة إرسال النموذج الحالية -->
     <!-- method="post" يحدد طريقة إرسال البيانات -->
-    <form class="login-form" action="#" method="post">
+    <?php if (!empty($error)): ?>
+      <div class="login-alert login-alert-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php endif; ?>
+
+    <form class="login-form" action="?page=login" method="post">
 
       <!-- مجموعة حقل البريد الإلكتروني -->
       <div class="login-field">
@@ -55,6 +59,7 @@
             name="email"
             placeholder="guest@coffeeshop.com"
             autocomplete="email"
+            value="<?= htmlspecialchars($oldEmail ?? '', ENT_QUOTES, 'UTF-8') ?>"
             required>
 
         </div>
@@ -108,16 +113,6 @@
 
       <!-- قسم الخيارات الإضافية الخاصة بتسجيل الدخول -->
       <div class="login-options">
-
-        <!-- خيار تذكر بيانات المستخدم -->
-        <label class="remember-option">
-
-          <!-- مربع اختيار Remember me -->
-          <input type="checkbox" name="remember">
-
-          <!-- النص المرتبط بمربع الاختيار -->
-          <span>Remember me</span>
-        </label>
 
         <!-- رابط استعادة كلمة المرور -->
         <a href="#" class="login-text-link">Forgot Password?</a>

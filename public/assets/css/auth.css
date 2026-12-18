@@ -485,3 +485,21 @@
        font-weight: 600; /* جعل الخط عريضًا */
        text-decoration: none; /* إزالة الخط أسفل الرابط */
    }
+
+/* ---------- Login error message and navbar greeting ---------- */
+.login-alert-error {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    background-color: #fdecea;
+    border: 1px solid #f5c6cb;
+    color: #a12622;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-navbar .nav-greeting {
+    margin-left: auto;
+    margin-right: 12px;
+    font-weight: 600;
+}

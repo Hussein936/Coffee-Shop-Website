@@ -3,6 +3,9 @@
 // تحميل ملف Dir الذي يحتوي على ثوابت مسارات الملفات داخل المشروع
 require_once dirname(__DIR__) . '/core/constants/Dir.php';
 
+// Sessions are used to remember who is logged in
+session_start();
+
 // الحصول على قيمة page من URL، والصفحة الافتراضية هي home
 $page = $_GET['page'] ?? 'home';
 
@@ -26,22 +29,38 @@ switch ($page) {
     // صفحة تسجيل الدخول
     case 'login':
 
-        // تحديد مسار ملف View الخاص بالـ Login
-        $content = dirname(__DIR__) . Dir::LOGIN;
+        // POST checks the email and password, any other request shows the form
+        require_once dirname(__DIR__) . Dir::AUTH_CONTROLLER;
+        $controller = new AuthController();
 
-        // تحميل Main Layout
-        require dirname(__DIR__) . Dir::MAIN_LAYOUT;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $controller->login();
+        } else {
+            $controller->showLogin();
+        }
+
+        break;
+
+    // تسجيل الخروج
+    case 'logout':
+
+        require_once dirname(__DIR__) . Dir::AUTH_CONTROLLER;
+        (new AuthController())->logout();
 
         break;
 
     // صفحة إنشاء حساب جديد
     case 'signup':
 
-        // تحديد مسار ملف View الخاص بالـ Signup
-        $content = dirname(__DIR__) . Dir::SIGNUP;
+        // POST creates the account, any other request shows the form
+        require_once dirname(__DIR__) . Dir::AUTH_CONTROLLER;
+        $controller = new AuthController();
 
-        // تحميل Main Layout
-        require dirname(__DIR__) . Dir::MAIN_LAYOUT;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $controller->signup();
+        } else {
+            $controller->showSignup();
+        }
 
         break;
 

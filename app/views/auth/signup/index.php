@@ -19,7 +19,11 @@
     <!-- id يُستخدم للوصول إلى الفورم من خلال JavaScript -->
     <!-- action="#" يحدد وجهة إرسال البيانات الحالية -->
     <!-- method="POST" يحدد طريقة إرسال البيانات -->
-    <form id="signup-form" action="#" method="POST">
+    <?php if (!empty($error)): ?>
+      <div class="login-alert-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php endif; ?>
+
+    <form id="signup-form" action="?page=signup" method="POST">
 
       <!-- مجموعة حقل الاسم بالكامل -->
       <div class="form-group">
@@ -33,6 +37,7 @@
           id="signup-name"
           name="name"
           placeholder="Enter your full name"
+          value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
           required>
       </div>
 
@@ -49,6 +54,20 @@
           id="signup-email"
           name="email"
           placeholder="Enter your email"
+          value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+          required>
+      </div>
+
+      <!-- Phone number (the customer table requires it) -->
+      <div class="form-group">
+        <label for="signup-phone">Phone Number</label>
+        <input
+          type="tel"
+          id="signup-phone"
+          name="phone"
+          placeholder="Enter your phone number"
+          pattern="\+?[0-9 ]{7,15}"
+          value="<?= htmlspecialchars($old['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
           required>
       </div>
 
@@ -64,7 +83,8 @@
           type="password"
           id="signup-password"
           name="password"
-          placeholder="Create a password"
+          placeholder="Create a password (min 8 characters)"
+          minlength="8"
           required>
       </div>
 
@@ -89,7 +109,7 @@
         <label>
 
           <!-- مربع اختيار يجب تحديده قبل إرسال النموذج -->
-          <input type="checkbox" id="terms-checkbox" required>
+          <input type="checkbox" id="terms-checkbox" name="terms" value="1" required>
 
           <!-- النص المرتبط بمربع الاختيار -->
           I agree to the Terms & Conditions

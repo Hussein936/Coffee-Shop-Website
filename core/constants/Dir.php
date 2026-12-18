@@ -9,4 +9,6 @@ public const LOGIN = '/app/views/auth/login/index.php';
 public const SIGNUP ='/app/views/auth/signup/index.php';
 public const RESERVATION_CONTROLLER = '/app/controllers/ReservationController.php';
 public const RESERVATION = '/app/views/reservation/index.php';
+public const AUTH_CONTROLLER = '/app/controllers/AuthController.php';
+public const CUSTOMER_MODEL = '/app/models/CustomerModel.php';
 }

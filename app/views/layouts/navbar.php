@@ -99,7 +99,12 @@
 
         <!-- قائمة صغيرة تحتوي على رابط صفحة تسجيل الدخول -->
         <nav class="login-navbar">
-          <a href="?page=login" class="back-home">login</a>
+          <?php if (isset($_SESSION['customer'])): ?>
+            <span class="nav-greeting">Hi, <?= htmlspecialchars(explode(' ', $_SESSION['customer']['name'])[0]) ?></span>
+            <a href="?page=logout" class="back-home">Logout</a>
+          <?php else: ?>
+            <a href="?page=login" class="back-home">login</a>
+          <?php endif; ?>
         </nav>
 
       </div>
