@@ -45,3 +45,12 @@ CREATE TABLE IF NOT EXISTS order_item ( -- another table for order item to refer
     FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE, -- to delete order_id if order is deleted.
     FOREIGN KEY (product_id) REFERENCES product (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS feedback (
+    id        INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name      VARCHAR(255) NOT NULL,
+    email     VARCHAR(255) NOT NULL,
+    message   TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

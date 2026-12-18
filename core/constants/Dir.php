@@ -14,4 +14,5 @@ public const CART = '/app/views/cart/index.php';
 public const ORDER_SUCCESS = '/app/views/cart/success.php';
 public const CUSTOMERMODEL = '/app/models/CustomerModel.php';
 public const ORDERMODEL = '/app/models/OrderModel.php';
+public const FEEDBACKMODEL = '/app/models/FeedbackModel.php';
 }
