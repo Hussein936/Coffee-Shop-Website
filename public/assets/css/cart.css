@@ -1,0 +1,151 @@
+/* ===============================================
+   Cart panel (drops down under the navbar)
+   ============================================== */
+#cart {
+	max-height: calc(100vh - 100px);
+	overflow-y: auto;
+	background: #fff;
+	border-bottom: 3px solid var(--coffee-accent);
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+#cart-panel {
+	padding-top: 25px;
+	padding-bottom: 25px;
+}
+
+#cart-panel h2 {
+	margin: 0;
+	font-size: 28px;
+}
+
+#cart-empty {
+	margin: 20px 0;
+}
+
+/* ===============================================
+   Cart items and buttons (panel and cart page)
+   ============================================== */
+.cart-item {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 15px 0;
+	border-bottom: 1px solid #ddd;
+}
+
+.cart-item img {
+	max-width: none;
+	object-fit: cover;
+}
+
+.cart-item-details {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+
+.cart-item-quantity {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.cart-item-quantity button,
+.cart-item-remove {
+	border: 1px solid #000;
+	background: #fff;
+	color: #000;
+}
+
+.cart-item-quantity button {
+	width: 30px;
+	height: 30px;
+	line-height: 1;
+}
+
+.cart-item-quantity button:hover,
+.cart-item-remove:hover {
+	background: #000;
+	color: #fff;
+}
+
+.cart-item-remove {
+	padding: 4px 12px;
+}
+
+.cart-total {
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.btn-continue,
+.btn-add {
+	--bs-btn-color: #000;
+	--bs-btn-bg: #fff;
+	--bs-btn-border-color: #000;
+	--bs-btn-border-radius: 0;
+	--bs-btn-hover-color: #fff;
+	--bs-btn-hover-bg: #000;
+	--bs-btn-hover-border-color: #000;
+	--bs-btn-active-color: #fff;
+	--bs-btn-active-bg: #000;
+	--bs-btn-active-border-color: #000;
+	font-weight: 600;
+}
+
+.btn-checkout {
+	--bs-btn-color: #000;
+	--bs-btn-bg: var(--coffee-accent);
+	--bs-btn-border-color: var(--coffee-accent);
+	--bs-btn-border-radius: 0;
+	--bs-btn-hover-color: #fff;
+	--bs-btn-hover-bg: #000;
+	--bs-btn-hover-border-color: #000;
+	--bs-btn-active-color: #fff;
+	--bs-btn-active-bg: #000;
+	--bs-btn-active-border-color: #000;
+	font-weight: 600;
+}
+
+/* ===============================================
+   Cart page and order success page
+   ============================================== */
+#cart-page {
+	padding: 170px 0 100px;
+}
+
+#cart-page h1 {
+	margin: 0;
+	font-size: 40px;
+}
+
+#checkout-form h2 {
+	margin-bottom: 20px;
+	font-size: 28px;
+}
+
+/* Table numbers, one button for each table */
+.table-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.table-picker .btn {
+	min-width: 48px;
+	border-radius: 0;
+}
+
+.table-picker .btn-check:checked + .btn {
+	border-color: var(--coffee-accent);
+	background-color: var(--coffee-accent);
+	color: #000;
+}
+
+@media (max-width: 480px) {
+	.cart-item {
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+}

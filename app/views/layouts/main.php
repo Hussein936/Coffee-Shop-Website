@@ -4,6 +4,9 @@
 // in_array() checks if its value is either login or signup
 $isAuthPage = isset($_GET['page']) &&
     in_array($_GET['page'], ['login', 'signup']);
+
+// Check if the current page is the Cart page
+$isCartPage = isset($_GET['page']) && $_GET['page'] === 'cart';
 ?>
 
 <!DOCTYPE html>
@@ -34,6 +37,14 @@ $isAuthPage = isset($_GET['page']) &&
     if ($isAuthPage):
     ?>
         <link rel="stylesheet" href="/Coffee-Shop-Website/public/assets/css/auth.css">
+    <?php endif; ?>
+
+    <?php
+    // Load the fonts and cart CSS only on the Cart page
+    if ($isCartPage):
+    ?>
+        <link rel="stylesheet" href="/Coffee-Shop-Website/public/assets/css/fonts.css">
+        <link rel="stylesheet" href="/Coffee-Shop-Website/public/assets/css/cart.css">
     <?php endif; ?>
 
 </head>
@@ -101,6 +112,13 @@ $isAuthPage = isset($_GET['page']) &&
     if (isset($_GET['page']) && $_GET['page'] === 'signup'):
     ?>
         <script src="/Coffee-Shop-Website/public/assets/js/signup.js"></script>
+    <?php endif; ?>
+
+    <?php
+    // Load cart JavaScript only on the Cart page
+    if ($isCartPage):
+    ?>
+        <script src="/Coffee-Shop-Website/public/assets/js/cart.js"></script>
     <?php endif; ?>
 
 </body>

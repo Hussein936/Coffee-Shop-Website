@@ -17,8 +17,10 @@ CREATE TABLE IF NOT EXISTS customer (
     feedback_message TEXT             NULL,      -- empty until the customer sends feedback
     password         VARCHAR(255)     NOT NULL, -- added for login Process
     PRIMARY KEY (id),
-    UNIQUE KEY (email),        -- the same customer is never saved twice
-    UNIQUE KEY (order_id)   -- two customers never share an order id
+    UNIQUE KEY (email),            -- the same customer is never saved twice
+    UNIQUE KEY (phone_number),     -- one reservation for each phone number
+    UNIQUE KEY (table_reserved),   -- a table is reserved by one customer only
+    UNIQUE KEY (order_id)          -- two customers never share an order id
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS product (
     id              INT UNSIGNED     NOT NULL AUTO_INCREMENT,
@@ -44,4 +46,13 @@ CREATE TABLE IF NOT EXISTS order_item ( -- another table for order item to refer
     PRIMARY KEY (order_id, product_id),              -- one row per product per order
     FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE, -- to delete order_id if order is deleted.
     FOREIGN KEY (product_id) REFERENCES product (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS feedback (
+    id        INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name      VARCHAR(255) NOT NULL,
+    email     VARCHAR(255) NOT NULL,
+    message   TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

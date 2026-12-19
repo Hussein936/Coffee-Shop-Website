@@ -11,4 +11,11 @@ public const RESERVATION_CONTROLLER = '/app/controllers/ReservationController.ph
 public const RESERVATION = '/app/views/reservation/index.php';
 public const AUTH_CONTROLLER = '/app/controllers/AuthController.php';
 public const CUSTOMER_MODEL = '/app/models/CustomerModel.php';
+
+public const CART_CONTROLLER = '/app/controllers/CartController.php';
+public const CART = '/app/views/cart/index.php';
+public const ORDER_SUCCESS = '/app/views/cart/success.php';
+public const CUSTOMERMODEL = '/app/models/CustomerModel.php';
+public const ORDERMODEL = '/app/models/OrderModel.php';
+public const FEEDBACKMODEL = '/app/models/FeedbackModel.php';
 }
